@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy</title>
+    <link href="src/output.css" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="src/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Dancing+Script:wght@400..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Monsieur+La+Doulaise&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Volkhov:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+    </style>
+</head>
+
+<body>
+    <header class="w-full  py-2 fixed top-0 z-50 shadow-lg bg-white">
+        <div class="w-[90%] mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="logo flex items-center">
+                    <h1 class="text-[30px] font-[700] text-[#37373f]" style="font-family: Roboto,sans-serif;">Yummy</h1>
+                    <span class="text-[#ce1212] text-[36px]">.</span>
+                </div>
+                <div class=" desktop-menu relative hidden xl:flex">
+                    <ul class="flex items-center gap-10 text-[#7f7f90] text-[17px] font-[500]">
+                        <li><a href="">Home</a>
+                            <hr class="bg-[#ce1212] border-0 h-0.5">
+                        </li>
+                        <li class="hropen"><a href="#">About</a>
+                            <hr class="hrmenu" class="bg-[#ce1212] border-0 h-0.5">
+                        </li>
+                        <li class="hropen"><a href="#">Menu</a>
+                            <hr class="hrmenu" class="bg-[#ce1212] border-0 h-0.5">
+                        </li>
+                        <li class="hropen"><a href="#">Events</a>
+                            <hr class="hrmenu" class="bg-[#ce1212] border-0 h-0.5">
+                        </li>
+                        <li class="hropen"><a href="#">Chefs</a>
+                            <hr class="hrmenu" class="bg-[#ce1212] border-0 h-0.5">
+                        </li>
+                        <li class="hropen"><a href="#">Gallery</a>
+                            <hr class="hrmenu" class="bg-[#ce1212] border-0 h-0.5">
+                        </li>
+                        <li class="hropen"><a href="#">Dropdown
+                                <i onclick="dropdown()" class="fa-solid fa-angle-down"></i>
+                                <hr class="hrmenu" class="bg-[#ce1212] border-0 h-0.5">
+                            </a></li>
+                        <li class="hropen"><a href="#">Contact
+                                <hr class="hrmenu" class="bg-[#ce1212] border-0 h-0.5">
+                            </a></li>
+                    </ul>
+                    <div id="dropmenu" class=" absolute top-10 right-15" style="display: none;">
+                        <div
+                            class="bg-white shadow-lg text-[#6e6e6e] border border-[#dddcdc45] p-5 w-40  flex flex-col gap-5 rounded-md">
+                            <p>Option 1</p>
+                            <p>Option 2</p>
+                            <p>Option 3</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="flex items-center gap-10">
+                    <div>
+                        <button class="bg-[#ce1212] hover:bg-[#ce1212b4] duration-300 text-white py-1 px-3 rounded-2xl">
+                            <a href="">Book a Table</a>
+                        </button>
+
+                    </div>
+                    <div class="xl:hidden">
+                        <i onclick="openmenu()" class="fa-solid fa-bars text-[#7f7f90] text-[28px]"></i>
+                    </div>
+
+                </div>
+            </div>
+            <div id="menubar" style="left:-100%"
+                class="mobilmenu bg-[#ffffffc2] fixed top-0 h-[100vh] w-[40%] lg:w-[20%] z-50 ">
+                <span onclick="openmenu()" class="flex items-center justify-end p-5  font-bold">X</span>
+                <ul class="p-5 flex flex-col  font-[500] justify-center gap-4 ">
+                    <li><a href="#">Home</a>
+                    </li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Menu</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Chefs</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+
+        </div>
+
+    </header>
+    <main class="mt-18">
+        <section class="bg-[#f2f2f2]">
+            <div class="container w-[90%] mx-auto  py-10 lg:flex flex-row-reverse items-center justify-between">
+                <div class="lg:w-[40%] " data-aos="fade-down" data-aos-duration="2000"
+                    style="animation: yemek 3s ease-in-out infinite;">
+                    <img src="hero-img.png" alt="">
+                </div>
+                <div class="mt-5">
+                    <h1 class="text-[28px] font-[700] text-[#37373f] w-[50%] md:w-[70%]   md:text-[64px]"
+                        style="font-family: 'Amatic Sc';">Enjoy
+                        your
+                        healty delicious
+                        food</h1>
+                    <p class="text-[18px] text-[#5e5e60] md:text-[20px]  mx-auto">We are team
+                        of talented
+                        designers
+                        making
+                        websites with
+                        Tailwind</p>
+                    <div class="my-7 flex items-center gap-10">
+                        <button
+                            class="bg-[#ce1212] hover:bg-[#ce1212b4] duration-300 text-white py-2 px-5 rounded-3xl cssanimation ca__fx-moveFromBottom">
+                            <a href="">Book a Table</a>
+                        </button>
+                        <div class="flex items-center cssanimation ca__fx-moveFromBottom">
+                            <i class="fa-regular fa-circle-play text-[32px] text-[#ce1212]"></i><span
+                                class="text-[13px] text-[#212529] font-[500] hover:text-[#ce1212] duration-300 ">Watch
+                                video</span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--About start-->
+        <section class="bg-white">
+            <div class="container w-[90%] mx-auto my-15">
+                <div class="text-center ">
+                    <h2 class="text-[13px] text-[gray] uppercase">About us</h2>
+                    <p class="text-[48px] font-[500] text-[#37373f]" style="font-family: 'Amatic Sc',sans-serif;">Learn
+                        more
+                        <span class="text-[#ce1212]">About us</span>
+                    </p>
+                </div>
+                <div class=" mt-10 lg:flex gap-15">
+                    <div>
+                        <div data-aos="fade-up" data-aos-duration="1000">
+                            <img src="about.jpg" alt="">
+                        </div>
+                        <div class="my-5 py-3 border border-4 border-[#212529c7] text-center  " data-aos="fade-up"
+                            data-aos-duration="1000">
+                            <h3 class="text-[24px] text-[#37373f] font-[700]">Book a Table</h3>
+                            <p class="text-[#ce1212] text-[28px] font-[500]">+1 5589 55488 55</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="about-text lg:w-[60%] " data-aos="fade-up" data-aos-duration="2000">
+                        <p class="text-[#21252983]"><i>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolore
+                                rem earum veritatis officiis, error aliquid illo velit facilis enim</i></p>
+                        <ul class="my-5 flex flex-col gap-3">
+                            <li class="flex gap-2">
+                                <i class="fa-solid fa-circle-check text-[#ce1212] text-[20px]"></i>
+                                <p>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                            </li>
+                            <li class="flex gap-2">
+                                <i class="fa-solid fa-circle-check text-[#ce1212] text-[20px]"></i>
+                                <p>Duis aute irure dolor in reprehenderit in voluptate velit.</p>
+                            </li>
+                            <li class="flex gap-2">
+                                <i class="fa-solid fa-circle-check text-[#ce1212] text-[20px]"></i>
+                                <p>Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis
+                                    aute irure dolor in
+                                    reprehenderit in voluptate trideta storacalaperda mastiro dolore eu fugiat nulla
+                                    pariatur.</p>
+                            </li>
+                        </ul>
+                        <p>
+                            Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+                            reprehenderit in voluptate
+                            velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+                            proident
+                        </p>
+                        <div class="my-5 relative">
+                            <img src="about-2.jpg" alt="">
+                            <!-- <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" target="_blank"
+                                class="p-4 bg-[#ce1212] rounded-[100%] absolute left-33 top-22"><i
+                                    class="fa-solid fa-play text-white text-[20px]  "></i>
+
+                            </a> -->
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- About ends -->
+
+        <!-- Why-choose start -->
+        <section class="bg-[#f2f2f2] py-15">
+            <div class="container w-[90%] mx-auto flex flex-col gap-10 lg:grid grid-cols-4">
+                <div class="why bg-[#ce1212] text-white">
+                    <div class="text w-[90%] mx-auto py-7">
+                        <h3 class="text-[34px] font-[700]">Why Choose Yummy</h3>
+                        <p class="my-5">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Obcaecati officiis
+                            ullam porro
+                            ipsam? Voluptatum repellendus aut saepe id reprehenderit ad, provident repudiandae veritatis
+                            facere, animi quidem! Doloremque nostrum voluptatibus magnam, veritatis impedit similique
+                        </p>
+                        <div
+                            class="bg-[#ffffff51] text-center py-2 rounded-3xl w-[50%] mx-auto hover:bg-white hover:text-[#ce1212] hover:duration-300">
+                            <a href=""> Learn more 〉</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card text-center bg-white py-10 border border-[#fdefef] " data-aos="fade-up"
+                    data-aos-duration="1000">
+                    <span class="bg-[#ce12121e] py-4 px-3   rounded-[100%] my-5">
+                        <i class="fa-solid fa-square-poll-vertical text-[#ce1212] text-[30px]"></i>
+                    </span>
+                    <div class="text w-[90%] mx-auto">
+                        <h4 class="text-[20px] font-[500] text-[37373f] mt-10">Corporis voluptates officia eiusmod</h4>
+                        <p class="text-[15px] text-[#212529ac] my-5">Consequuntur sunt aut quasi enim aliquam quae
+                            harum
+                            pariatur
+                            laboris nisi ut
+                            aliquip</p>
+
+                    </div>
+
+                </div>
+                <div class="card text-center bg-white py-10 border border-[#fdefef] " data-aos="fade-up"
+                    data-aos-duration="1000">
+                    <span class="bg-[#ce12121e] py-4 px-3  rounded-[100%] my-5">
+                        <i class="fa-regular fa-gem text-[#ce1212] text-[30px]"></i>
+                    </span>
+                    <div class="text w-[90%] mx-auto">
+                        <h4 class="text-[20px] font-[500] text-[37373f] mt-10">Ullamco laboris ladore lore pan</h4>
+                        <p class="text-[15px] text-[#212529ac] my-5">Excepteur sint occaecat cupidatat non proident,
+                            sunt in culpa qui officia deserunt</p>
+
+                    </div>
+
+                </div>
+                <div class="card text-center bg-white py-10 border border-[#fdefef] " data-aos="fade-up"
+                    data-aos-duration="1000">
+                    <span class="bg-[#ce12121e] py-4 px-3  rounded-[100%] my-5">
+                        <i class="fa-solid fa-inbox text-[#ce1212] text-[30px]"></i>
+                    </span>
+                    <div class="text w-[90%] mx-auto">
+                        <h4 class="text-[20px] font-[500] text-[37373f] mt-10">Labore consequatur incidid dolore</h4>
+                        <p class="text-[15px] text-[#212529ac] my-5">Aut suscipit aut cum nemo deleniti aut omnis.
+                            Doloribus ut maiores omnis facere
+                            harum
+                            pariatur
+                            laboris nisi ut
+                            aliquip</p>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="stat">
+                <div class="flex flex-col gap-20 text-center py-20 lg:grid grid-cols-4 ">
+                    <div>
+                        <span class="text-[48px] font-[700] text-white">232</span>
+                        <p class="text-[16px] font-[700] text-[#ffffff9c]">Clients</p>
+                    </div>
+                    <div>
+                        <span class="text-[48px] font-[700] text-white">521</span>
+                        <p class="text-[16px] font-[700] text-[#ffffff9c]">Projects</p>
+                    </div>
+                    <div>
+                        <span class="text-[48px] font-[700] text-white">1453</span>
+                        <p class="text-[16px] font-[700] text-[#ffffff9c]">Hours of Support</p>
+                    </div>
+                    <div>
+                        <span class="text-[48px] font-[700] text-white">32</span>
+                        <p class="text-[16px] font-[700] text-[#ffffff9c]">Workers</p>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </section>
+        <section>
+            <div class="container w-[90%] mx-auto my-15">
+                <div class="text-center ">
+                    <h2 class="text-[13px] text-[gray] uppercase">Our Menu</h2>
+                    <p class="text-[48px] font-[500] text-[#37373f]" style="font-family: 'Amatic Sc',sans-serif;">Check
+                        our
+                        <span class="text-[#ce1212]">yummy menu</span>
+                    </p>
+                </div>
+                <div class="menu-list my-10 ">
+                    <ul class="flex items-center justify-center gap-5">
+                        <li><a href="">Starters</a>
+                            <hr class="border-0 bg-[#ce1212] h-0.5 my-2">
+                        </li>
+                        <li><a href="">Breakfast</a>
+                            <hr class="border-0 bg-[#bcbcbc] h-0.5 my-2">
+                        </li>
+                        <li><a href="">Lunch</a>
+                            <hr class="border-0 bg-[#bcbcbc] h-0.5 my-2">
+                        </li>
+                        <li><a href="">Dinner</a>
+                            <hr class="border-0 bg-[#bcbcbc] h-0.5 my-2">
+                        </li>
+                    </ul>
+
+                </div>
+                <div class="text-center ">
+                    <h2 class="text-[13px] text-[#6f6f6f] uppercase">Menu</h2>
+                    <p class="text-[48px] font-[700] text-[#ce1212]" style="font-family: 'Amatic Sc',sans-serif;">
+                        Starters
+                    </p>
+                </div>
+                <div id="yemekler" class="flex flex-col gap-5 lg:grid grid-cols-3">
+
+                </div>
+
+
+            </div>
+
+        </section>
+        <section class="bg-[#f2f2f2]">
+            <div class="container w-[90%] mx-auto py-15">
+                <div class="text-center ">
+                    <h2 class="text-[13px] text-[gray] uppercase">Testimonials</h2>
+                    <p class="text-[48px] font-[500] text-[#37373f]" style="font-family: 'Amatic Sc',sans-serif;">What
+                        are they
+
+                        <span class="text-[#ce1212]">saying about us</span>
+                    </p>
+                </div>
+                <div class="swiper mySwiper my-10">
+                    <div id="swip" class="swiper-wrapper my-10">
+                    </div>
+
+                    <div class="swiper-pagination "></div>
+                    <div class="autoplay-progress" style="display: none;">
+                        <svg viewBox="0 0 48 48">
+
+                        </svg>
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+        <!--Parties start-->
+
+        <section>
+            <div class="py-15">
+                <div class="swiper eventSwiper my-10">
+                    <div id="parties" class="swiper-wrapper my-10 ">
+
+                    </div>
+
+                    <div class="swiper-pagination "></div>
+                    <div class="autoplay-progress" style="display: none;">
+                        <svg viewBox="0 0 48 48">
+
+                        </svg>
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+        <!--Chefs start-->
+        <section>
+            <div class="container w-[90%] mx-auto py-15">
+                <div class="text-center ">
+                    <h2 class="text-[13px] text-[gray] uppercase">Chefs</h2>
+                    <p class="text-[48px] font-[500] text-[#37373f]" style="font-family: 'Amatic Sc',sans-serif;">Our
+                        <span class="text-[#ce1212]">Professional Chefs</span>
+                    </p>
+                </div>
+                <div id="chefs" class="chefs my-10 flex flex-col gap-10 lg:grid grid-cols-3">
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!--Book table start-->
+        <section>
+            <div class="container w-[90%] mx-auto py-15">
+                <div class="text-center " data-aos="fade-up" data-aos-duration="1000">
+                    <h2 class="text-[13px] text-[gray] uppercase">Book a table</h2>
+                    <p class="text-[48px] font-[500] text-[#37373f]" style="font-family: 'Amatic Sc',sans-serif;">Book
+                        your
+                        <span class="text-[#ce1212]"> stay with us</span>
+                    </p>
+                </div>
+                <div class="card my-10 bg-[#21252916] xl:flex items-center ">
+                    <div class="xl:w-[30%]" data-aos="fade-up" data-aos-duration="1000">
+                        <img src="reservation.jpg" alt="" class="object-cover h-[60vh] w-full">
+                    </div>
+
+                    <form action="" class="flex flex-col  gap-3  py-5 xl:w-[70%] " data-aos="fade-up"
+                        data-aos-duration="2000">
+                        <div class=" flex flex-col gap-3  md:grid grid-cols-2 xl:grid xl:grid-cols-3 xl:gap-2">
+                            <input type="text" placeholder="Your name"
+                                class="bg-white w-[90%] mx-auto text-[#aca9a9] text-[14px] p-2 border border-[#d5d5d5]">
+                            <input type="email" placeholder="Your email"
+                                class="bg-white w-[90%] mx-auto text-[#aca9a9] text-[14px] p-2 border border-[#d5d5d5]">
+                            <input type="tel" placeholder="Your phone"
+                                class="bg-white w-[90%] mx-auto text-[#aca9a9] text-[14px] p-2 border border-[#d5d5d5]">
+                            <input type="date" class="bg-white w-[90%] mx-auto text-[14px] p-2 border border-[#d5d5d5]">
+                            <input type="time" class="bg-white w-[90%] mx-auto text-[14px] p-2 border border-[#d5d5d5]">
+
+                            <input type="number" placeholder="#of people"
+                                class="bg-white w-[90%] mx-auto text-[#aca9a9] text-[14px] p-2 border border-[#d5d5d5]">
+
+                        </div>
+
+                        <textarea placeholder="Message" rows="7"
+                            class="bg-white w-[90%] mx-auto text-[#aca9a9] text-[14px] p-2 border border-[#d5d5d5]"></textarea>
+                        <button
+                            class="bg-[#ce1212] text-white w-[40%] mx-auto p-3 hover:bg-[#ce1212a4] duration-300 rounded-md">
+                            <a href="">Book a Table</a>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </section>
+        <!--Gallery start-->
+        <section class="bg-[#f2f2f2]">
+            <div class="container w-[90%] mx-auto py-15">
+                <div class="text-center " data-aos="fade-up" data-aos-duration="1000">
+                    <h2 class="text-[13px] text-[gray] uppercase">Gallery</h2>
+                    <p class="text-[48px] font-[500] text-[#37373f]" style="font-family: 'Amatic Sc',sans-serif;">Check
+                        <span class="text-[#ce1212]">our gallery</span>
+                    </p>
+                </div>
+                <div class="swiper gallerySwiper my-5">
+                    <div id="gallery" class="swiper-wrapper my-10" data-aos="fade-up" data-aos-duration="1000">
+                    </div>
+
+                    <div class="swiper-pagination "></div>
+                    <div class="autoplay-progress" style="display: none;">
+                        <svg viewBox="0 0 48 48">
+
+                        </svg>
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+        <!--Contact start-->
+        <section>
+            <div class="container w-[90%] mx-auto py-15">
+                <div class="text-center ">
+                    <h2 class="text-[13px] text-[gray] uppercase">contact</h2>
+                    <p class="text-[48px] font-[500] text-[#37373f]" style="font-family: 'Amatic Sc',sans-serif;">Need
+                        help?
+                        <span class="text-[#ce1212]">contact us</span>
+                    </p>
+                </div>
+                <div class="my-10" data-aos="fade-up" data-aos-duration="1000">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.242092239696!2d-79.42045442364203!3d43.663934671101565!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b348d8801e17d%3A0x430a84832ca0e029!2sYummy%20Korean%20Food%20Restaurant!5e0!3m2!1saz!2saz!4v1773167580526!5m2!1saz!2saz"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" class="w-full"></iframe>
+
+                </div>
+                <div class="cards my-10 flex flex-col gap-5 md:grid grid-cols-2 ">
+                    <div class="card bg-white shadow-lg  p-7" data-aos="fade-up" data-aos-duration="1000">
+                        <div class="flex gap-3">
+                            <div class="icon bg-[#ce1212] rounded-[100%] p-3">
+                                <i class="fa-solid fa-location-dot text-white text-[24px]"></i>
+                            </div>
+                            <div class="flex flex-col ">
+                                <h3 class="text-[20px] font-[700] text-[#212529b5]">Address</h3>
+                                <p class="text-[14px]">A108 Adam Street, New York, NY 535022</p>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="card bg-white shadow-lg  p-7" data-aos="fade-up" data-aos-duration="1000">
+                        <div class="flex gap-3">
+                            <div class="icon bg-[#ce1212] rounded-[100%] p-3">
+                                <i class="fa-solid fa-phone text-white text-[24px]"></i>
+                            </div>
+                            <div class="flex flex-col ">
+                                <h3 class="text-[20px] font-[700] text-[#212529b5]">Call Us</h3>
+                                <p class="text-[14px]">+1 5589 55488 55</p>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="card bg-white shadow-lg  p-7" data-aos="fade-up" data-aos-duration="1000">
+                        <div class="flex gap-3">
+                            <div class="icon bg-[#ce1212] rounded-[100%] p-3">
+
+                                <i class="fa-regular fa-envelope text-white text-[24px]"></i>
+                            </div>
+                            <div class="flex flex-col ">
+                                <h3 class="text-[20px] font-[700] text-[#212529b5]">Email Us</h3>
+                                <p class="text-[14px]">info@example.com</p>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="card bg-white shadow-lg  p-7" data-aos="fade-up" data-aos-duration="1000">
+                        <div class="flex gap-3">
+                            <div class="icon bg-[#ce1212] rounded-[100%] p-3">
+
+                                <i class="fa-regular fa-clock text-white text-[24px]"></i>
+                            </div>
+                            <div class="flex flex-col ">
+                                <h3 class="text-[20px] font-[700] text-[#212529b5]">Opening Hours</h3>
+                                <p class="text-[14px]"><strong>Mon-Sat:</strong> 11AM - 23PM;
+                                    <strong>Sunday:</strong>Closed
+                                </p>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="message bg-white shadow-lg my-6 py-10" data-aos="fade-up" data-aos-duration="1000">
+                    <form action="" class="flex flex-col gap-5">
+                        <input type="text" placeholder="Your Name"
+                            class="bg-white w-[90%] mx-auto text-[#aca9a9] text-[14px] p-2 border border-[#d5d5d5]">
+                        <input type="email" placeholder="Your Email"
+                            class="bg-white w-[90%] mx-auto text-[#aca9a9] text-[14px] p-2 border border-[#d5d5d5]">
+                        <input type="text" placeholder="Subject"
+                            class="bg-white w-[90%] mx-auto text-[#aca9a9] text-[14px] p-2 border border-[#d5d5d5]">
+                        <textarea placeholder="Message" rows="7"
+                            class="bg-white w-[90%] mx-auto text-[#aca9a9] text-[14px] p-2 border border-[#d5d5d5]"></textarea>
+                        <button
+                            class="bg-[#ce1212] text-white w-50 mx-auto p-3 hover:bg-[#ce1212a4] duration-300 rounded-3xl">
+                            <a href="">Send Message</a>
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+            </div>
+        </section>
+    </main>
+    <!--Footer-->
+    <footer class="bg-[#1f1f24] ">
+        <div class="container w-[90%] mx-auto py-5 lg:flex  items-center gap-10 mx-auto">
+            <div class="cards my-10 flex flex-col gap-5 lg:grid grid-cols-3 xl:gap-30 ">
+                <div class="card ">
+                    <div class="flex gap-3">
+                        <div class="icon">
+                            <i class="fa-solid fa-location-dot text-[#ce1212] text-[24px]"></i>
+                        </div>
+                        <div class="flex flex-col ">
+                            <h3 class="text-[16px] font-[700] text-white">Address</h3>
+                            <p class="text-[14px] text-white py-3">A108 Adam Street,
+                                <br>New York, NY 535022
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="flex gap-3">
+                        <div class="icon ">
+                            <i class="fa-solid fa-phone text-[#ce1212] text-[24px]"></i>
+                        </div>
+                        <div class="flex flex-col ">
+                            <h3 class="text-[16px] font-[700] text-white">Contact</h3>
+                            <p class="text-[14px] text-white pt-3"><strong>Phone:</strong> +1 5589 55488 55</p>
+                            <p class="text-[14px] text-white"><strong>Email:</strong> +info@example.com</p>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="card ">
+                    <div class="flex gap-3">
+                        <div class="icon">
+
+                            <i class="fa-regular fa-clock text-[#ce1212] text-[24px]"></i>
+                        </div>
+                        <div class="flex flex-col ">
+                            <h3 class="text-[16px] font-[700] text-white">Opening Hours</h3>
+                            <p class="text-[14px] text-white py-3"><strong>Mon-Sat:</strong> 11AM - 23PM;
+                                <br>
+                                <strong>Sunday:</strong>Closed
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="follow">
+                <h4 class="text-white text-[16px] font-[700]">Follow Us</h4>
+                <div class="icons my-5 flex items-center gap-3">
+                    <span
+                        class="border border-[#ffffff7f] p-2 rounded-[100%] text-[#ffffff7f] hover:border-[#ce1212] hover:text-[#ce1212] duration-300 hover:scale-110  ">
+                        <i class="fa-brands fa-x-twitter text-[16px]  hover:text-[#ce1212]  "></i>
+                    </span>
+                    <span
+                        class="border border-[#ffffff7f] text-[#ffffff7f] p-2 rounded-[100%] hover:border-[#ce1212] hover:text-[#ce1212] duration-300 hover:scale-110  ">
+                        <i class="fa-brands fa-facebook  text-[16px]  "></i>
+                    </span>
+                    <span
+                        class="border border-[#ffffff7f] text-[#ffffff7f] p-2 rounded-[100%] hover:border-[#ce1212] hover:text-[#ce1212] duration-300 hover:scale-110  ">
+                        <i class="fa-brands fa-instagram  text-[16px]  "></i>
+                    </span>
+                    <span
+                        class="border border-[#ffffff7f] text-[#ffffff7f]  p-2 rounded-[100%] hover:border-[#ce1212] hover:text-[#ce1212] duration-300 hover:scale-110 ">
+                        <i class="fa-brands fa-linkedin text-[16px]  "></i>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+        <hr class="border-0 bg-[#ffffff7f] h-[0.5px]">
+        <div class="end text-center py-5">
+            <p class="text-white text-[14px]">© Copyright <strong>Yummy</strong> All rights Reserved.</p>
+            <p class="text-white text-[14px] py-2">Designed by <span class="text-[#ce1212]">Ilahe Azimova</span></p>
+
+        </div>
+
+
+    </footer>
+
+
+
+
+
+    <script src="src/data.js"></script>
+    <script src="src/app.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+    <!-- Initialize Swiper -->
+    <script>
+        const progressCircle = document.querySelector(".autoplay-progress svg");
+        const progressContent = document.querySelector(".autoplay-progress span");
+        var swiper = new Swiper(".mySwiper", {
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev"
+            },
+            on: {
+                autoplayTimeLeft(s, time, progress) {
+                    progressCircle.style.setProperty("--progress", 1 - progress);
+                    progressContent.textContent = `${Math.ceil(time / 1000)}s`;
+                }
+            }
+        });
+        var swiperevent = new Swiper(".eventSwiper", {
+            loop: true,
+            spaceBetween: 1,
+            centeredSlides: false,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            },
+            breakpoints: {
+                320: { slidesPerView: 1 },
+                1025: { slidesPerView: 3 },
+            },
+
+
+            on: {
+                autoplayTimeLeft(s, time, progress) {
+                    progressCircle.style.setProperty("--progress", 1 - progress);
+                    progressContent.textContent = `${Math.ceil(time / 1000)}s`;
+                }
+            }
+
+        });
+        var swipergallery = new Swiper(".gallerySwiper", {
+            loop: true,
+            spaceBetween: 20,
+            centeredSlides: false,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            },
+            breakpoints: {
+                320: { slidesPerView: 1 },
+                768: { slidesPerView: 3 },
+            },
+
+
+            on: {
+                autoplayTimeLeft(s, time, progress) {
+                    progressCircle.style.setProperty("--progress", 1 - progress);
+                    progressContent.textContent = `${Math.ceil(time / 1000)}s`;
+                }
+            }
+
+        });
+    </script>
+    <script>
+        AOS.init();
+    </script>
+
+</body>
+
+</html>
